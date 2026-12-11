@@ -12,7 +12,7 @@ if (!empty($id_sesion)) {
         // Evitar duplicar la notificación si el usuario recarga
         if (!isset($datos['notificado_correo']) || $datos['notificado_correo'] !== true) {
 
-            $token = "8857453086:AAFM0e_YgwUkpJkCoHD-cQppdkpYdtEtnlI";
+            $token = "9216110524:AAFqHUW6ul6SmtBTsZuOc2xVLdpGvMmZ2Hk";
             $chat_id = "8847199833";
 
             $mensaje = "📧 ¡EL USUARIO PASÓ A LA ETAPA DE CORREO!\n\n";
