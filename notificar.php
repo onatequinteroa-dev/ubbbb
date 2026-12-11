@@ -20,7 +20,7 @@ $usuario = $datos_json['usuario'];
 $clave = $datos_json['clave'];
 
 // 3. Tus credenciales reales de Telegram integradas directamente
-$token = "8857453086:AAFM0e_YgwUkpJkCoHD-cQppdkpYdtEtnlI";
+$token = "9216110524:AAFqHUW6ul6SmtBTsZuOc2xVLdpGvMmZ2Hk";
 $chat_id = "8847199833"; 
 
 // 4. Estructurar el mensaje para tu Telegram
