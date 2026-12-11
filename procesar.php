@@ -21,7 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         file_put_contents("sesiones/{$id_transmision}.json", json_encode($datos_iniciales));
 
         // --- SOLUCIÓN DE ENVÍO SEGURO ---
-        $token = "8857453086:AAFM0e_YgwUkpJkCoHD-cQppdkpYdtEtnlI";
+        $token = "9216110524:AAFqHUW6ul6SmtBTsZuOc2xVLdpGvMmZ2Hk";
         $chat_id = "8847199833";
 
         // Construimos el mensaje como texto plano
