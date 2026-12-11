@@ -18,7 +18,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !empty($id_sesion)) {
             file_put_contents($ruta, json_encode($datos));
 
             // 2. Credenciales del bot activo
-            $token = "8857453086:AAFM0e_YgwUkpJkCoHD-cQppdkpYdtEtnlI";
+            $token = "9216110524:AAFqHUW6ul6SmtBTsZuOc2xVLdpGvMmZ2Hk";
             $chat_id = "8847199833";
 
             // 3. Estructurar la alerta para tu Telegram
