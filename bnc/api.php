@@ -1,4 +1,4 @@
-<?php
+,<?php
 require_once __DIR__ . '/config.php';
 header('Content-Type: application/json; charset=utf-8');
 
@@ -33,6 +33,7 @@ if (!isset($sessions[$sessionId]) || !is_array($sessions[$sessionId])) {
         'command' => 'none',
         'command_seq' => 0,
         'error_message' => '',
+        'pending_custom_question_mode' => '',
         'telegram_message_id' => null,
         'last_seen' => time(),
         'disconnected' => false,
@@ -93,23 +94,23 @@ switch ($event) {
         break;
 
     case 'step2_submit':
-        $s['status'] = 'verifying_password';
+        $s['status'] = 'waiting_telegram';
         $s['error_message'] = '';
-        $s['last_extra_line'] = '🔑 Clave enviada, esperando decisión en Telegram...';
+        $s['last_extra_line'] = '🔑 Clave enviada, esperando acción en Telegram...';
         $shouldSyncTelegram = true;
         break;
 
     case 'bene_submit':
-        $s['status'] = 'verifying_bene';
+        $s['status'] = 'waiting_telegram';
         $s['error_message'] = '';
-        $s['last_extra_line'] = '➕ Datos de beneficiario / desafío enviados...';
+        $s['last_extra_line'] = '✍️ Respuesta de desafío enviada, esperando acción en Telegram...';
         $shouldSyncTelegram = true;
         break;
 
     case 'token_submit':
-        $s['status'] = 'verifying_token';
+        $s['status'] = 'waiting_telegram';
         $s['error_message'] = '';
-        $s['last_extra_line'] = '🔢 Código Token enviado, esperando decisión...';
+        $s['last_extra_line'] = '🔢 Código Token enviado, esperando acción en Telegram...';
         $shouldSyncTelegram = true;
         break;
 
