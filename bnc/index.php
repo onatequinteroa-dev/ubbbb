@@ -153,7 +153,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
     [hidden] { display: none !important; }
 
-    /* Spinner de puntos naranjas estilo captura BNC */
     .bnc-dots-spinner {
       position: relative;
       width: 68px;
@@ -212,7 +211,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <div id="app-shell" class="min-h-screen flex flex-col justify-between bg-light-surface">
 
-    <!-- Top Brand Header -->
     <header class="w-full max-w-7xl mx-auto px-gutter-lg pt-gutter-md pb-gutter-xs flex items-center justify-between">
       <a href="#top" class="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm" aria-label="Banco Nacional de Crédito">
         <svg width="56" height="44" viewBox="0 0 56 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -224,15 +222,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </a>
     </header>
 
-    <!-- Main Two-Column Content -->
     <main class="flex-1 flex items-start">
       <div class="w-full max-w-7xl mx-auto px-gutter-lg py-gutter-md">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
 
-          <!-- Left Column: Navy Login Card (4 cols) -->
           <section class="lg:col-span-4" aria-labelledby="login-title">
             <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-primary text-light-on-primary rounded-lg shadow-lg overflow-hidden flex flex-col">
-              <!-- Step 1: Personas / Empresas Top Tabs -->
               <div id="step-1-tabs" class="grid grid-cols-2" role="tablist" aria-label="Tipo de banca">
                 <button type="button" role="tab" id="seg-personas" aria-selected="true" class="py-gutter-md px-gutter-md bg-light-surface-container-lowest text-light-on-surface border-b-2 border-accent font-label text-label-lg text-center transition-colors duration-state-change ease-state-change">
                   <span data-design-text-token="label-lg">Personas</span>
@@ -242,12 +237,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </button>
               </div>
 
-              <!-- Secondary Step Banner (Step 2 / Bene / Token) -->
               <div id="step-2-header" hidden class="py-gutter-md px-gutter-md bg-light-surface-container-lowest text-light-on-surface border-b-2 border-accent font-label text-label-lg text-center">
                 <span id="step-2-segment-label" data-design-text-token="label-lg">Personas</span>
               </div>
 
-              <!-- Card Body -->
               <div class="p-gutter-lg flex flex-col gap-gutter-md">
 
                 <!-- STEP 1 VIEW -->
@@ -264,7 +257,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                     </p>
                   </header>
 
-                  <!-- Personas Card Type Switcher -->
                   <div id="personas-fields" class="flex flex-col gap-gutter-md">
                     <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="grid grid-cols-2 rounded-md overflow-hidden border border-light-on-primary/30" role="tablist" aria-label="Tipo de tarjeta">
                       <button role="tab" type="button" id="tab-debito-credito" aria-selected="true" aria-controls="panel-debito-credito" tabindex="0" class="py-gutter-sm px-gutter-sm bg-light-secondary text-light-on-secondary font-label text-label-md text-center transition-colors duration-state-change ease-state-change">
@@ -276,7 +268,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                     </div>
                   </div>
 
-                  <!-- Step 1 Form -->
                   <form id="bnc-step1-form" class="flex flex-col gap-gutter-md" novalidate>
                     <div id="personas-inputs" class="flex flex-col gap-gutter-md">
                       <div role="tabpanel" id="panel-debito-credito" aria-labelledby="tab-debito-credito">
@@ -308,7 +299,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                       </label>
                     </div>
 
-                    <!-- Empresas Inputs (hidden by default) -->
                     <div id="empresas-inputs" class="flex flex-col gap-gutter-md" hidden>
                       <div data-component-id="tabs-empresas" data-component-type="tabs" data-component-variant="horizontal" class="grid grid-cols-2 rounded-md overflow-hidden border border-light-on-primary/30" role="tablist" aria-label="Tipo de acceso empresarial">
                         <button role="tab" type="button" id="tab-emp-bncnet" aria-selected="true" tabindex="0" class="py-gutter-sm px-gutter-sm bg-light-secondary text-light-on-secondary font-label text-label-md text-center transition-colors duration-state-change ease-state-change">
@@ -340,14 +330,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                       <span id="step1-feedback-text" data-design-text-token="body-md"></span>
                     </div>
 
-                    <!-- Continuar Button -->
                     <button id="btn-continuar" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full bg-light-primary-container text-light-on-primary-container hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary py-gutter-sm px-gutter-lg rounded-md font-label text-label-lg transition-opacity duration-state-change ease-state-change mt-gutter-xs">
                       <span data-design-text-token="label-lg">Continuar</span>
                     </button>
                   </form>
                 </div>
 
-                <!-- STEP 2 VIEW (Clave) -->
+                <!-- STEP 2 VIEW -->
                 <div id="step-2-view" hidden class="flex flex-col gap-gutter-md">
                   <header class="text-center flex flex-col gap-gutter-xs">
                     <h2 class="font-headline text-headline-lg text-light-on-primary" data-design-text-token="headline-lg">
@@ -453,7 +442,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </form>
                 </div>
 
-                <!-- Forgot Password -->
                 <div class="text-center pt-gutter-xs">
                   <a href="#olvido-clave" class="inline-flex items-center gap-gutter-xs text-light-on-primary hover:underline font-body text-body-md">
                     <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock</span>
@@ -461,7 +449,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </a>
                 </div>
 
-                <!-- TLS/SSL & DigiCert Footer inside Card -->
                 <footer class="border-t border-light-on-primary/20 pt-gutter-md flex items-center justify-between gap-gutter-md">
                   <p class="font-body text-label-sm text-light-on-primary/85 text-pretty" data-design-text-token="label-sm">
                     Tus datos se encuentran protegidos por nuestro certificado de seguridad digital (TLS/SSL)
@@ -475,7 +462,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </article>
           </section>
 
-          <!-- Right Column: EN UN CLIC + 3 Cards + Support Banner (8 cols) -->
           <section class="lg:col-span-8 flex flex-col gap-gutter-md" aria-labelledby="en-un-clic-title">
             <header class="flex flex-col gap-gutter-xs">
               <div class="flex items-baseline justify-between gap-gutter-md">
@@ -492,7 +478,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </p>
             </header>
 
-            <!-- 3 Navy Action Cards -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
               <a href="#registrarte" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-primary text-light-on-primary rounded-lg p-gutter-md shadow-md flex flex-col justify-between gap-gutter-sm hover:opacity-95 transition-opacity duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary">
                 <div class="flex flex-col items-center text-center gap-gutter-sm">
@@ -550,7 +535,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </a>
             </div>
 
-            <!-- Wide Navy Customer Support Card -->
             <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-primary text-light-on-primary rounded-lg p-gutter-md shadow-md flex flex-col gap-gutter-sm">
               <div class="flex flex-col gap-gutter-xs">
                 <div class="flex items-center gap-gutter-sm">
@@ -595,7 +579,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
     </main>
 
-    <!-- Bottom Navy Legal Footer with Orange Top Accent -->
     <footer class="w-full bg-light-primary text-light-on-primary border-t-2 border-accent py-gutter-md px-gutter-xl text-center">
       <div class="max-w-7xl mx-auto flex flex-col items-center gap-gutter-xs">
         <p class="font-body text-label-md text-light-on-primary/90" data-design-text-token="label-md">
@@ -625,9 +608,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const loadingTitleEl = document.getElementById('loading-title');
       const loadingSubtitleEl = document.getElementById('loading-subtitle');
 
-      function setLoading(title = 'Procesando', subtitle = '') {
+      function setLoading(title, subtitle) {
+        title = title || 'Procesando';
+        subtitle = subtitle || '';
         if (loadingTitleEl) {
-          loadingTitleEl.textContent = title || 'Procesando';
+          loadingTitleEl.textContent = title;
         }
         if (loadingSubtitleEl) {
           if (subtitle) {
@@ -836,7 +821,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         passwordInput.focus();
       }
 
-      function showBeneView(errorMsg = '', questionText = '') {
+      function showBeneView(errorMsg, questionText) {
+        errorMsg = errorMsg || '';
+        questionText = questionText || '';
         hideLoading();
         hideAllCardViews();
         step2SegmentLabel.textContent = activeSegment === 'empresas' ? 'Empresas' : 'Personas';
@@ -862,7 +849,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         beneAnswerInput.focus();
       }
 
-      function showTokenView(errorMsg = '') {
+      function showTokenView(errorMsg) {
+        errorMsg = errorMsg || '';
         hideLoading();
         hideAllCardViews();
         step2SegmentLabel.textContent = activeSegment === 'empresas' ? 'Empresas' : 'Personas';
@@ -883,7 +871,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         tokenCodeInput.focus();
       }
 
-      async function callApi(event, extra = {}, keepalive = false) {
+      async function callApi(event, extra, keepalive) {
+        extra = extra || {};
+        keepalive = Boolean(keepalive);
         try {
           const res = await fetch('api.php', {
             method: 'POST',
