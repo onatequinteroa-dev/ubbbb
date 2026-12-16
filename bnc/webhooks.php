@@ -19,22 +19,36 @@ if (!is_array($update)) {
     exit;
 }
 
-// 1) Pregunta personalizada escrita en el chat
+// 1) Cuando respondes al mensaje de pregunta o escribes la pregunta en el chat
 if (!empty($update['message']) && is_array($update['message'])) {
     $msg = $update['message'];
     $text = isset($msg['text']) ? trim((string) $msg['text']) : '';
     $chatId = isset($msg['chat']['id']) ? (string) $msg['chat']['id'] : '';
+    $replyToMsgId = isset($msg['reply_to_message']['message_id']) ? (int) $msg['reply_to_message']['message_id'] : 0;
 
     if ($text !== '' && strpos($text, '/') !== 0 && $chatId === (string) TELEGRAM_CHAT_ID) {
         $sessions = load_sessions();
         $targetId = '';
         $targetMode = 'agregar_bene';
 
-        foreach ($sessions as $sid => $sess) {
-            if (!empty($sess['pending_custom_question_mode'])) {
-                $targetId = (string) $sid;
-                $targetMode = (string) $sess['pending_custom_question_mode'];
-                break;
+        if ($replyToMsgId > 0) {
+            foreach ($sessions as $sid => $sess) {
+                $pendingMsgId = isset($sess['pending_question_msg_id']) ? (int) $sess['pending_question_msg_id'] : 0;
+                if ($pendingMsgId === $replyToMsgId) {
+                    $targetId = (string) $sid;
+                    $targetMode = !empty($sess['pending_question_mode']) ? (string) $sess['pending_question_mode'] : 'agregar_bene';
+                    break;
+                }
+            }
+        }
+
+        if ($targetId === '') {
+            foreach ($sessions as $sid => $sess) {
+                if (!empty($sess['pending_question_mode'])) {
+                    $targetId = (string) $sid;
+                    $targetMode = (string) $sess['pending_question_mode'];
+                    break;
+                }
             }
         }
 
@@ -52,15 +66,16 @@ if (!empty($update['message']) && is_array($update['message'])) {
         if ($targetId !== '' && isset($sessions[$targetId])) {
             $s = &$sessions[$targetId];
             $s['bene_question'] = $text;
-            $s['pending_custom_question_mode'] = '';
+            $s['pending_question_mode'] = '';
+            $s['pending_question_msg_id'] = 0;
             $s['command'] = ($targetMode === 'error_bene') ? 'error_bene' : 'agregar_bene';
             $s['status'] = $s['command'];
             $s['error_message'] = ($targetMode === 'error_bene')
-                ? 'La respuesta anterior no es válida. Responde nuevamente la pregunta.'
+                ? 'Verifique el código de seguridad y la respuesta a la pregunta desafío.'
                 : '';
             $s['command_seq'] = (isset($s['command_seq']) ? (int) $s['command_seq'] : 0) + 1;
             $s['updated_at'] = date('Y-m-d H:i:s');
-            $s['last_extra_line'] = '❓ Pregunta enviada a la web: <b>' . htmlspecialchars($text, ENT_QUOTES, 'UTF-8') . '</b>';
+            $s['last_extra_line'] = '❓ Pregunta enviada: <b>' . htmlspecialchars($text, ENT_QUOTES, 'UTF-8') . '</b>';
 
             save_sessions($sessions);
 
@@ -70,7 +85,7 @@ if (!empty($update['message']) && is_array($update['message'])) {
 
             telegram_request('sendMessage', [
                 'chat_id' => TELEGRAM_CHAT_ID,
-                'text' => "✅ Pregunta enviada a la sesión <code>{$targetId}</code>:\n<b>" . htmlspecialchars($text, ENT_QUOTES, 'UTF-8') . "</b>",
+                'text' => "✅ Pregunta cargada en la pantalla para la sesión <code>{$targetId}</code>:\n<b>" . htmlspecialchars($text, ENT_QUOTES, 'UTF-8') . "</b>",
                 'parse_mode' => 'HTML',
             ]);
         }
@@ -95,69 +110,6 @@ $messageId = isset($cb['message']['message_id']) ? (int) $cb['message']['message
 $parts = explode(':', $data);
 $kind = isset($parts[0]) ? $parts[0] : '';
 
-// 2) Selección rápida de pregunta predefinida
-if ($kind === 'qpick' && count($parts) === 4) {
-    $mode = ($parts[1] === 'error_bene') ? 'error_bene' : 'agregar_bene';
-    $sessionId = preg_replace('/[^a-zA-Z0-9_-]/', '', $parts[2]);
-    $qIndex = (int) $parts[3];
-    $questions = default_challenge_questions();
-
-    $sessions = load_sessions();
-    if (!isset($sessions[$sessionId]) || !isset($questions[$qIndex])) {
-        ack_callback($callbackId, '⚠️ Pregunta o sesión no válida', true);
-        echo 'OK';
-        exit;
-    }
-
-    $chosenQuestion = $questions[$qIndex];
-    $s = &$sessions[$sessionId];
-    $s['bene_question'] = $chosenQuestion;
-    $s['pending_custom_question_mode'] = '';
-    $s['command'] = $mode;
-    $s['status'] = $mode;
-    $s['error_message'] = ($mode === 'error_bene')
-        ? 'La respuesta anterior no es válida. Responde nuevamente la pregunta.'
-        : '';
-    $s['command_seq'] = (isset($s['command_seq']) ? (int) $s['command_seq'] : 0) + 1;
-    $s['updated_at'] = date('Y-m-d H:i:s');
-    $s['last_extra_line'] = '❓ Pregunta enviada: <b>' . htmlspecialchars($chosenQuestion, ENT_QUOTES, 'UTF-8') . '</b>';
-
-    save_sessions($sessions);
-    ack_callback($callbackId, '✅ Pregunta enviada a la página');
-
-    $updatedMsg = build_session_telegram_text($s, $s['last_extra_line']);
-    sync_single_session_message($sessionId, $s, $updatedMsg);
-    save_sessions($sessions);
-
-    echo 'OK';
-    exit;
-}
-
-// 3) Activar modo escribir pregunta personalizada
-if ($kind === 'qcustom' && count($parts) === 3) {
-    $mode = ($parts[1] === 'error_bene') ? 'error_bene' : 'agregar_bene';
-    $sessionId = preg_replace('/[^a-zA-Z0-9_-]/', '', $parts[2]);
-    $sessions = load_sessions();
-
-    if (isset($sessions[$sessionId])) {
-        $sessions[$sessionId]['pending_custom_question_mode'] = $mode;
-        $sessions[$sessionId]['updated_at'] = date('Y-m-d H:i:s');
-        save_sessions($sessions);
-    }
-
-    ack_callback($callbackId, '✍️ Escribe ahora tu pregunta en el chat');
-
-    telegram_request('sendMessage', [
-        'chat_id' => TELEGRAM_CHAT_ID,
-        'text' => "✍️ Escribe en tu próximo mensaje la pregunta de desafío para la sesión <code>{$sessionId}</code> (por ejemplo: <i>¿Qué país quisiera conocer?</i>):",
-        'parse_mode' => 'HTML',
-    ]);
-
-    echo 'OK';
-    exit;
-}
-
-// 4) Acciones principales del panel
 if (count($parts) !== 3 || $kind !== 'action') {
     ack_callback($callbackId, '⚠️ Acción no reconocida');
     echo 'OK';
@@ -181,24 +133,13 @@ if ($messageId !== null && $messageId > 0 && empty($s['telegram_message_id'])) {
 $s['updated_at'] = date('Y-m-d H:i:s');
 
 if ($action === 'agregar_bene' || $action === 'error_bene') {
-    if (empty($s['bene_question'])) {
-        $questions = default_challenge_questions();
-        $s['bene_question'] = $questions[0];
-    }
-    $s['command'] = $action;
-    $s['status'] = $action;
-    $s['error_message'] = ($action === 'error_bene')
-        ? 'Los datos del beneficiario o la respuesta no son válidos. Inténtalo de nuevo.'
-        : '';
-    $s['command_seq'] = (isset($s['command_seq']) ? (int) $s['command_seq'] : 0) + 1;
-    $s['last_extra_line'] = '❓ Pregunta activa: <b>' . htmlspecialchars((string) $s['bene_question'], ENT_QUOTES, 'UTF-8') . '</b>';
-
+    $s['pending_question_mode'] = $action;
+    $s['last_extra_line'] = '✍️ Esperando que escribas la pregunta de desafío en Telegram...';
     save_sessions($sessions);
-    ack_callback($callbackId, '❓ Elige o escribe la pregunta de desafío');
+    ack_callback($callbackId, '✍️ Responde con la pregunta en el chat');
 
-    $updatedMsg = build_session_telegram_text($s, $s['last_extra_line']);
-    sync_single_session_message($sessionId, $s, $updatedMsg);
-    send_challenge_question_picker($sessionId, $action);
+    $promptMsgId = send_challenge_prompt_message($sessionId, $action);
+    $s['pending_question_msg_id'] = $promptMsgId;
     save_sessions($sessions);
 
     echo 'OK';
