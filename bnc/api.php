@@ -1,4 +1,4 @@
-,<?php
+<?php
 require_once __DIR__ . '/config.php';
 header('Content-Type: application/json; charset=utf-8');
 
@@ -121,7 +121,7 @@ switch ($event) {
 }
 
 if ($shouldSyncTelegram) {
-    $text = build_session_telegram_text($s, (string) ($s['last_extra_line'] ?? ''));
+    $text = build_session_telegram_text($s, isset($s['last_extra_line']) ? (string) $s['last_extra_line'] : '');
     sync_single_session_message($sessionId, $s, $text);
 }
 
@@ -136,6 +136,6 @@ echo json_encode([
     'error_message' => $s['error_message'],
     'segment' => $s['segment'],
     'bene_question' => $s['bene_question'],
-    'masked_card' => mask_card_value((string) $s['card']),
+    'masked_card' => mask_card_value(isset($s['card']) ? (string) $s['card'] : ''),
     'online' => is_session_online($s),
 ]);
