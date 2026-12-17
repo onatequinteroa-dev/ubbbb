@@ -426,8 +426,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <div class="w-full max-w-md flex flex-col items-center gap-8">
       <!-- Logo BNC -->
       <div class="flex flex-col items-center select-none" aria-label="BNC">
-        <div class="w-28 h-28 overflow-hidden flex items-center justify-center">
-          <img src="275855_2.jpg" alt="BNC" class="w-full h-full object-contain scale-125 mix-blend-multiply">
+        <div class="w-28 h-28 flex items-center justify-center">
+          <img src="275855_2_2.jpg" alt="BNC" class="w-full h-full object-contain mix-blend-multiply">
         </div>
       </div>
 
@@ -452,8 +452,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <div id="app-shell" class="min-h-screen flex flex-col justify-between bg-light-surface">
 
     <header class="w-full max-w-7xl mx-auto px-gutter-lg pt-gutter-md pb-gutter-xs flex items-center justify-between">
-      <a href="#top" class="inline-flex items-center justify-center w-20 h-20 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm select-none" aria-label="Banco Nacional de Crédito">
-        <img src="275855_2.jpg" alt="BNC" class="w-full h-full object-contain scale-125 mix-blend-multiply">
+      <a href="#top" class="inline-flex items-center justify-center w-20 h-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm select-none" aria-label="Banco Nacional de Crédito">
+        <img src="275855_2_2.jpg" alt="BNC" class="w-full h-full object-contain mix-blend-multiply">
       </a>
     </header>
 
@@ -701,7 +701,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <h3 class="font-headline text-title-lg text-light-on-primary" data-design-text-token="title-lg">
                     Agencias BNC
                   </h3>
-                  <p class="w-full text-left font-body text-body-md text-light-on-primary/85 text-pretty" data-design-text-token="body-md">
+                  <p class="w-full text-left font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
                     Conoce la ubicación de nuestra Red de Agencias y Taquillas a nivel nacional.
                   </p>
                 </div>
