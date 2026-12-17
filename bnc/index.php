@@ -247,14 +247,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                       <span class="material-symbols-outlined text-[20px] text-[#0B57D0]" aria-hidden="true">alternate_email</span>
                       <span class="text-[14px] text-[#1A1B1F]">Correo Electrónico</span>
                     </div>
-                    <span class="text-[14px] text-[#1A1B1F] break-all">tutu30*****@gmail.com</span>
+                    <span class="text-[14px] text-[#1A1B1F] break-all">**********@******.***</span>
                   </div>
                   <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-6 py-2">
                     <div class="flex items-center gap-2 sm:w-44 shrink-0">
                       <span class="material-symbols-outlined text-[20px] text-[#0B57D0]" aria-hidden="true">smartphone</span>
                       <span class="text-[14px] text-[#1A1B1F]">Número de Celular</span>
                     </div>
-                    <span class="text-[14px] text-[#1A1B1F] tabular-nums">0422*****05</span>
+                    <span class="text-[14px] text-[#1A1B1F] tabular-nums">04*********</span>
                   </div>
                 </div>
               </article>
