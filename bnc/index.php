@@ -426,13 +426,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <div class="w-full max-w-md flex flex-col items-center gap-8">
       <!-- Logo BNC -->
       <div class="flex flex-col items-center select-none" aria-label="BNC">
-        <svg width="112" height="64" viewBox="0 0 112 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M22 28C22 13.64 37.237 2 56 2C74.763 2 90 13.64 90 28H22Z" fill="#002454"></path>
-          <path d="M56 2L48 28M56 2L64 28M56 2L35 28M56 2L77 28" stroke="#E7EAEE" stroke-width="2.5"></path>
+        <svg width="128" height="62" viewBox="0 0 128 62" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M24 56C24 23 41.9 4 64 4C86.1 4 104 23 104 56H24Z" fill="#07214D"></path>
+          <line x1="64" y1="4" x2="34" y2="56" stroke="#E7EAEE" stroke-width="3.2"></line>
+          <line x1="64" y1="4" x2="50" y2="56" stroke="#E7EAEE" stroke-width="3.2"></line>
+          <line x1="64" y1="4" x2="78" y2="56" stroke="#E7EAEE" stroke-width="3.2"></line>
+          <line x1="64" y1="4" x2="101" y2="34" stroke="#E7EAEE" stroke-width="3.2"></line>
         </svg>
-        <div class="flex items-center font-extrabold text-[34px] leading-none tracking-tight -mt-1" style="font-family: 'Plus Jakarta Sans', 'Montserrat', sans-serif;">
-          <span class="text-[#FF5500]">B</span>
-          <span class="text-[#002454]">N</span>
+        <div class="flex items-center font-extrabold text-[38px] leading-none tracking-tight -mt-1" style="font-family: 'Plus Jakarta Sans', 'Montserrat', sans-serif;">
+          <span class="text-[#FF6A00]">B</span>
+          <span class="text-[#07214D]">N</span>
           <span class="text-[#008A3E]">C</span>
         </div>
       </div>
@@ -458,13 +461,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <div id="app-shell" class="min-h-screen flex flex-col justify-between bg-light-surface">
 
     <header class="w-full max-w-7xl mx-auto px-gutter-lg pt-gutter-md pb-gutter-xs flex items-center justify-between">
-      <a href="#top" class="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm" aria-label="Banco Nacional de Crédito">
-        <svg width="56" height="44" viewBox="0 0 56 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M10 18C10 9.163 18.059 2 28 2C37.941 2 46 9.163 46 18H10Z" fill="#07214D"></path>
-          <path d="M28 2L24 18M28 2L32 18M28 2L17 18M28 2L39 18" stroke="#FFFFFF" stroke-width="1.5"></path>
-          <text x="6" y="34" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="16" fill="#FF5500" letter-spacing="0.5">BNC</text>
-          <path d="M6 38C18 42 36 42 50 36" stroke="#008A3E" stroke-width="2.5" stroke-linecap="round"></path>
+      <a href="#top" class="inline-flex flex-col items-center gap-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm select-none" aria-label="Banco Nacional de Crédito">
+        <svg width="78" height="38" viewBox="0 0 128 62" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M24 56C24 23 41.9 4 64 4C86.1 4 104 23 104 56H24Z" fill="#07214D"></path>
+          <line x1="64" y1="4" x2="34" y2="56" stroke="#F5F7FA" stroke-width="3.2"></line>
+          <line x1="64" y1="4" x2="50" y2="56" stroke="#F5F7FA" stroke-width="3.2"></line>
+          <line x1="64" y1="4" x2="78" y2="56" stroke="#F5F7FA" stroke-width="3.2"></line>
+          <line x1="64" y1="4" x2="101" y2="34" stroke="#F5F7FA" stroke-width="3.2"></line>
         </svg>
+        <span class="font-extrabold text-[20px] leading-none tracking-tight -mt-1" style="font-family: 'Plus Jakarta Sans', sans-serif;">
+          <span class="text-[#FF6A00]">B</span><span class="text-[#07214D]">N</span><span class="text-[#008A3E]">C</span>
+        </span>
       </a>
     </header>
 
