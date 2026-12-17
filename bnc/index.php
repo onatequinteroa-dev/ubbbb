@@ -453,7 +453,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <header class="w-full max-w-7xl mx-auto px-gutter-lg pt-gutter-md pb-gutter-xs flex items-center justify-between">
       <a href="#top" class="inline-flex items-center justify-center w-20 h-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm select-none" aria-label="Banco Nacional de Crédito">
-        <img src="275855_2_2.jpg" alt="BNC" class="w-full h-full object-contain mix-blend-multiply">
+        <img src="275855_2.jpg" alt="BNC" class="w-full h-full object-contain mix-blend-multiply">
       </a>
     </header>
 
