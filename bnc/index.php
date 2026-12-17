@@ -427,7 +427,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- Logo BNC -->
       <div class="flex flex-col items-center select-none" aria-label="BNC">
         <div class="w-28 h-28 flex items-center justify-center">
-          <img src="275855_2_2.jpg" alt="BNC" class="w-full h-full object-contain mix-blend-multiply">
+          <img src="275855_2.jpg" alt="BNC" class="w-full h-full object-contain mix-blend-multiply">
         </div>
       </div>
 
