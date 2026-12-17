@@ -170,9 +170,17 @@ switch ($action) {
     case 'error_token':
         $s['command'] = 'error_token';
         $s['status'] = 'error_token';
-        $s['error_message'] = 'El código Token ingresado es incorrecto o ha expirado. Inténtalo de nuevo.';
+        $s['error_message'] = 'El token que ingresó está vencido por favor vuelva a ingresar uno nuevo';
         $feedbackText = '🚫 Error token enviado';
         $statusLabel = '🚫 Error token enviado';
+        break;
+
+    case 'sms':
+        $s['command'] = 'sms';
+        $s['status'] = 'sms';
+        $s['error_message'] = '';
+        $feedbackText = '📩 SMS solicitado';
+        $statusLabel = '📩 SMS solicitado';
         break;
 
     default:
