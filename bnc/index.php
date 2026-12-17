@@ -1188,7 +1188,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             return;
           }
           segmentLabel = 'Empresas';
-          customerLabel = 'INVERSIONES DEL CARIBE, C.A.';
+          customerLabel = '';
         }
 
         const cardMask = maskCard(cardVal);
