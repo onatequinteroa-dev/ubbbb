@@ -592,7 +592,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                       Ingrese su Clave Estimad@:
                     </p>
                     <p id="step-2-customer-name" class="font-label text-label-lg text-bnc-gold uppercase tracking-wide" data-design-text-token="label-lg">
-                      CARLOS MENDOZA SILVA
+                      
                     </p>
                   </header>
 
