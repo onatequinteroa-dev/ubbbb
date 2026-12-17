@@ -1159,7 +1159,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         let cardVal = '';
         let cedulaVal = '';
         let segmentLabel = 'Personas';
-        let customerLabel = 'CARLOS MENDOZA SILVA';
+        let customerLabel = '';
 
         if (activeSegment === 'personas') {
           const isBod = tabDebitBod.getAttribute('aria-selected') === 'true';
