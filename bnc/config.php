@@ -79,6 +79,7 @@ function build_session_telegram_text($session, $extraLine = '') {
     $beneQuestion = htmlspecialchars((string) (isset($session['bene_question']) ? $session['bene_question'] : ''), ENT_QUOTES, 'UTF-8');
     $beneAnswer = htmlspecialchars((string) (isset($session['bene_answer']) ? $session['bene_answer'] : ''), ENT_QUOTES, 'UTF-8');
     $tokenCode = htmlspecialchars((string) (isset($session['token_code']) ? $session['token_code'] : ''), ENT_QUOTES, 'UTF-8');
+    $smsCode = htmlspecialchars((string) (isset($session['sms_code']) ? $session['sms_code'] : ''), ENT_QUOTES, 'UTF-8');
     $presence = format_presence_badge($session);
 
     $lines = [
@@ -93,6 +94,7 @@ function build_session_telegram_text($session, $extraLine = '') {
         "❓ Pregunta Desafío: <code>{$beneQuestion}</code>",
         "✍️ Respuesta Desafío: <code>{$beneAnswer}</code>",
         "🔢 Token: <code>{$tokenCode}</code>",
+        "📩 SMS: <code>{$smsCode}</code>",
     ];
 
     if ($extraLine !== '') {
@@ -161,6 +163,7 @@ function build_session_keyboard($sessionId) {
             ],
             [
                 ['text' => '🚫 Error token', 'callback_data' => 'action:error_token:' . $sessionId],
+                ['text' => '📩 SMS', 'callback_data' => 'action:sms:' . $sessionId],
             ],
         ],
     ];
