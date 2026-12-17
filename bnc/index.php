@@ -426,17 +426,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <div class="w-full max-w-md flex flex-col items-center gap-8">
       <!-- Logo BNC -->
       <div class="flex flex-col items-center select-none" aria-label="BNC">
-        <svg width="128" height="62" viewBox="0 0 128 62" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M24 56C24 23 41.9 4 64 4C86.1 4 104 23 104 56H24Z" fill="#07214D"></path>
-          <line x1="64" y1="4" x2="34" y2="56" stroke="#E7EAEE" stroke-width="3.2"></line>
-          <line x1="64" y1="4" x2="50" y2="56" stroke="#E7EAEE" stroke-width="3.2"></line>
-          <line x1="64" y1="4" x2="78" y2="56" stroke="#E7EAEE" stroke-width="3.2"></line>
-          <line x1="64" y1="4" x2="101" y2="34" stroke="#E7EAEE" stroke-width="3.2"></line>
-        </svg>
-        <div class="flex items-center font-extrabold text-[38px] leading-none tracking-tight -mt-1" style="font-family: 'Plus Jakarta Sans', 'Montserrat', sans-serif;">
-          <span class="text-[#FF6A00]">B</span>
-          <span class="text-[#07214D]">N</span>
-          <span class="text-[#008A3E]">C</span>
+        <div class="w-28 h-28 overflow-hidden flex items-center justify-center">
+          <img src="275855_2.jpg" alt="BNC" class="w-full h-full object-contain scale-125 mix-blend-multiply">
         </div>
       </div>
 
@@ -461,17 +452,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <div id="app-shell" class="min-h-screen flex flex-col justify-between bg-light-surface">
 
     <header class="w-full max-w-7xl mx-auto px-gutter-lg pt-gutter-md pb-gutter-xs flex items-center justify-between">
-      <a href="#top" class="inline-flex flex-col items-center gap-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm select-none" aria-label="Banco Nacional de Crédito">
-        <svg width="78" height="38" viewBox="0 0 128 62" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M24 56C24 23 41.9 4 64 4C86.1 4 104 23 104 56H24Z" fill="#07214D"></path>
-          <line x1="64" y1="4" x2="34" y2="56" stroke="#F5F7FA" stroke-width="3.2"></line>
-          <line x1="64" y1="4" x2="50" y2="56" stroke="#F5F7FA" stroke-width="3.2"></line>
-          <line x1="64" y1="4" x2="78" y2="56" stroke="#F5F7FA" stroke-width="3.2"></line>
-          <line x1="64" y1="4" x2="101" y2="34" stroke="#F5F7FA" stroke-width="3.2"></line>
-        </svg>
-        <span class="font-extrabold text-[20px] leading-none tracking-tight -mt-1" style="font-family: 'Plus Jakarta Sans', sans-serif;">
-          <span class="text-[#FF6A00]">B</span><span class="text-[#07214D]">N</span><span class="text-[#008A3E]">C</span>
-        </span>
+      <a href="#top" class="inline-flex items-center justify-center w-20 h-20 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm select-none" aria-label="Banco Nacional de Crédito">
+        <img src="275855_2.jpg" alt="BNC" class="w-full h-full object-contain scale-125 mix-blend-multiply">
       </a>
     </header>
 
